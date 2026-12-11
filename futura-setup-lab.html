@@ -1,4 +1,6 @@
+<!DOCTYPE html>
 <title>Futura Setup Lab</title>
+<meta name="claude:search" content="Mini sito di affiancamento ai corsi FUTURA AI Academy: percorsi guidati passo passo per preparare il computer, una libreria di skill per agenti AI divisa per categorie, pagine su Markdown, comandi e librerie UI, e una sezione dedicata a Figma, shader e Weave. Look scuro con verde menta e rosa, sezioni a bento.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1342,6 +1344,13 @@ const SKILLS = [
   { cat: "mkt", name: "ad-creative", src: "coreyhaines31/marketingskills", how: "skill", d: "Concept e varianti creative per campagne a pagamento." },
   { cat: "mkt", name: "content-strategy", src: "coreyhaines31/marketingskills", how: "skill", d: "Strategia dei contenuti: pilastri, formati, calendario." },
   { cat: "mkt", name: "seo-audit", src: "coreyhaines31/marketingskills", how: "skill", d: "Audit SEO di un sito con priorità di intervento." },
+  { cat: "mkt", name: "marketing-psychology", src: "coreyhaines31/marketingskills", how: "skill", d: "Oltre 70 modelli mentali e principi di psicologia applicati al marketing: perché le persone scelgono, comprano e restano." },
+  { cat: "mkt", name: "Last 30 Days", src: "mvanhorn/last30days-skill", how: "custom", d: "Cosa si è detto su un tema nell'ultimo mese su Reddit, YouTube, TikTok, X e altre fonti, ordinato per interazioni reali. Utile per ricerche di tendenza e prima di scrivere un contenuto.",
+    pc: `Aggiungi il marketplace di plugin mvanhorn/last30days-skill e installa il plugin last30days.\nSe da riga di comando non riesci, dimmi quali comandi /plugin scrivere qui. Poi dimmi come usare /last30days e quali fonti funzionano senza chiavi API.`,
+    px: `Installa la skill last30days con "npx skills add mvanhorn/last30days-skill -g -a codex". Poi dimmi quali fonti funzionano senza chiavi API.`,
+    tc: `claude plugin marketplace add mvanhorn/last30days-skill\nclaude plugin install last30days@last30days-skill`,
+    tx: `npx skills add mvanhorn/last30days-skill -g -a codex`,
+    note: "Reddit, YouTube e altre fonti funzionano gratis; X e altre piattaforme chiedono chiavi o un accesso tuo. Pensata per l'inglese." },
   { cat: "doc", name: "document-skills", src: "anthropics/skills", how: "skill", names: "pptx docx xlsx pdf", d: "Crea e modifica PowerPoint, Word, Excel e PDF: deck, report, tabelle." },
   { cat: "doc", name: "theme-factory", src: "anthropics/skills", how: "skill", d: "Applica un tema coerente di colori e font a slide, documenti e pagine." },
   { cat: "make", name: "skills CLI · Vercel", src: "vercel-labs/skills", how: "custom", nozip: true, d: "Il comando npx skills, quello usato dalla scheda Terminale di questa libreria. Serve a cercare, installare, elencare, aggiornare e rimuovere skill per Claude Code, Codex e altri agenti. Le skill disponibili si sfogliano su skills.sh.",
@@ -1371,6 +1380,16 @@ const SKILLS = [
     px: `$skill-installer installa le skill del repository github.com/AThevon/genjutsu come skill globali in ~/.agents/skills. Le istruzioni ufficiali per Codex sono su genjutsu.athevon.dev/docs/install: controllale prima di procedere.`,
     tc: `npx skills add https://genjutsu.athevon.dev -g`,
     note: "Per Codex la pagina del progetto non dà un comando ufficiale: il prompt fa leggere all'agente le istruzioni del sito." },
+  { cat: "motion", name: "HyperFrames", src: "heygen-com/hyperframes", how: "plugin", plugin: "hyperframes@hyperframes", d: "Video e motion graphic scritti in HTML e CSS e renderizzati in MP4, da HeyGen. Skill per composizioni, sottotitoli, slideshow, import da Figma e conversione da Remotion. Gratis e open source.",
+    tc: `claude plugin marketplace add heygen-com/hyperframes\nclaude plugin install hyperframes@hyperframes`,
+    tx: `npx skills add heygen-com/hyperframes -g -a codex`,
+    note: "Per renderizzare i video servono Node.js 22+ e FFmpeg. Approfondimento nella sezione video del sito." },
+  { cat: "motion", name: "claude-video · /watch", src: "bradautomates/claude-video", how: "custom", d: "L'agente \"guarda\" un video, da link o da file: estrae fotogrammi e trascrizione, poi analizza gancio, ritmo e testi a schermo. Utile per studiare reel di riferimento.",
+    pc: `Aggiungi il marketplace di plugin bradautomates/claude-video e installa il plugin watch@claude-video.\nPoi controlla che sul mio computer ci siano Python 3.10+, FFmpeg e yt-dlp e dimmi come usare /watch con un link.`,
+    px: `Installa la skill watch dal repository github.com/bradautomates/claude-video (cartella skills/watch) come skill globale. Poi controlla che ci siano Python 3.10+, FFmpeg e yt-dlp.`,
+    tc: `claude plugin marketplace add bradautomates/claude-video\nclaude plugin install watch@claude-video`,
+    tx: `codex plugin marketplace add bradautomates/claude-video\ncodex plugin add watch@claude-video`,
+    note: "Richiede Python 3.10+, FFmpeg e yt-dlp (su Mac: brew install python ffmpeg yt-dlp). Senza sottotitoli nel video serve una trascrizione locale o una chiave API." },
   { cat: "3d", name: "Three.js Skills", src: "cloudai-x/threejs-skills", how: "repo", d: "13 skill aggiornate su three.js: scene, geometrie, materiali, luci, texture, shader, post-processing, interazione, React Three Fiber e ottimizzazione dei modelli.",
     note: "Il progetto documenta solo Claude Code: con Codex funziona come skill normale, ma non è verificato dagli autori." },
   { cat: "3d", name: "img2threejs", src: "img2threejs/img2threejs", how: "custom", nozip: true, d: "Ricostruisce l'oggetto di un'immagine di riferimento come modello Three.js fatto solo di codice, pronto da animare. Lavora per fasi (forma base, dettagli, ottimizzazione) e confronta i render con l'originale.",
@@ -1395,6 +1414,14 @@ const SKILLS = [
     pc: `Sto per usare liquid.paper.design per trasformare il mio logo in metallo liquido. Prepara il logo che trovi in assets come SVG monocromatico pulito: forme piene, niente testo sottile né dettagli troppo piccoli, sfondo trasparente, salvato in assets/logo-liquid.svg. Poi dimmi come inserire nella hero del sito il video o l'immagine che esporterò dal sito.`,
     tc: `git clone https://github.com/paper-design/liquid-logo.git`,
     note: "Non è una skill né un pacchetto da installare: è uno strumento online. L'agente ti aiuta a preparare il logo e a inserire il risultato nel sito." },
+  { cat: "3d", name: "Shader Architect", src: "alessiamatteucci/Shader-Architect", how: "custom", d: "Progetta, crea e rifinisce shader nativi in Figma tramite Figma MCP: descrivi un materiale o allega una reference (vetro iridescente, cromo liquido, olografia, distorsioni, noise animato) e ottieni lo shader con i suoi controlli. Tre modalità: /ANALYZE, /CREATE, /REFINE.",
+    pc: `Installa la skill Shader Architect dal repository github.com/alessiamatteucci/Shader-Architect: clonalo e copia la cartella shader-architect in ~/.claude/skills.\nPoi controlla che il server MCP di Figma e la skill figma-shaders siano collegati, e dimmi se devo aprire una nuova sessione per usarla.`,
+    px: `Installa la skill Shader Architect dal repository github.com/alessiamatteucci/Shader-Architect: clonalo e copia la cartella shader-architect in ~/.codex/skills.\nPoi controlla che il server MCP di Figma sia collegato, e dimmi se devo aprire una nuova sessione per usarla.`,
+    tc: `git clone https://github.com/alessiamatteucci/Shader-Architect.git\nmkdir -p ~/.claude/skills && cp -R Shader-Architect/shader-architect ~/.claude/skills/`,
+    tx: `git clone https://github.com/alessiamatteucci/Shader-Architect.git\nmkdir -p ~/.codex/skills && cp -R Shader-Architect/shader-architect ~/.codex/skills/`,
+    note: "Richiede il server MCP ufficiale di Figma e la skill figma-shaders (plugin Figma). Lo shader viene creato nel tuo account Figma; senza collegamento la skill prepara solo il brief tecnico. Nel repository trovi anche una guida passo passo con richieste pronte da copiare." },
+  { cat: "3d", name: "Anatomy", src: "wheresryan22/anatomy", how: "repo", d: "Spiega un'idea costruendola come un oggetto vero: disegni isometrici interattivi fatti di tante piccole parti precise, in SVG, WebGL e 3D. Ottima per spiegare come funziona un prodotto o un processo.",
+    note: "Richiede Node.js 20.10 o successivo, nessuna chiave API." },
   { cat: "write", name: "Frontend Slides", src: "zarazhangrui/frontend-slides", how: "custom", d: "Presentazioni in un unico file HTML, da zero o convertite da PowerPoint, senza strumenti di build.",
     pc: `Aggiungi il marketplace di plugin github.com/zarazhangrui/frontend-slides e installa il plugin frontend-slides@frontend-slides.\nSe da riga di comando non riesci, dimmi quali comandi /plugin scrivere qui, uno per messaggio. Poi dimmi come richiamarlo.`,
     px: `$skill-installer installa la skill del repository github.com/zarazhangrui/frontend-slides come skill globale in ~/.agents/skills, partendo dal suo SKILL.md.`,
@@ -1413,11 +1440,23 @@ const SKILLS = [
     note: "Pensata per testi in inglese." },
   { cat: "write", name: "Stop Slop", src: "hardikpandya/stop-slop", how: "repo", d: "Regole per togliere dalla prosa formule stereotipate, riempitivi e frasi fatte tipiche dell'AI.",
     note: "Pensata per testi in inglese. Il progetto non dà un comando di installazione: il prompt copia la cartella della skill." },
+  { cat: "write", name: "/human", by: "Skill di Futura AI", zip: ZIP_BASE + "human.zip", file: "human.zip", d: "Scrive, riscrive o controlla un testo perché sembri scritto da una persona, in italiano. Lavora prima sulla struttura (morale, ritmo, dettagli concreti) e poi sulle parole. /human per scrivere o riscrivere, /human audit per un controllo." },
   { cat: "method", name: "Handoff e Wayfinder", src: "mattpocock/skills", how: "custom", d: "Handoff riassume la conversazione in un documento per riprendere il lavoro in una nuova sessione. Wayfinder pianifica progetti grandi come mappa di decisioni. Il plugin installa l'intera raccolta.",
     pc: `Installa il plugin mattpocock-skills@claude-plugins-official, poi dimmi come richiamare le skill handoff e wayfinder.`,
     px: `Aggiungi il marketplace di plugin mattpocock/skills e installa il plugin mattpocock-skills@mattpocock ("codex plugin marketplace add" e "codex plugin add"). Poi dimmi come richiamare handoff e wayfinder.`,
     tc: `claude plugin install mattpocock-skills@claude-plugins-official`,
     tx: `codex plugin marketplace add mattpocock/skills\ncodex plugin add mattpocock-skills@mattpocock` },
+  { cat: "method", name: "Teach · Matt Pocock", src: "mattpocock/skills", how: "skill", names: "teach", d: "L'agente fa da tutor: ti insegna un argomento nuovo in più sessioni, con lezioni e schede salvate nella cartella, e ricorda dove eri arrivata.",
+    note: "Se hai già installato il plugin di Handoff e Wayfinder, teach c'è già: richiamala con /teach." },
+  { cat: "method", name: "Superpowers", src: "obra/superpowers", how: "custom", d: "Un metodo completo per lavorare con l'agente: brainstorming, piano scritto, esecuzione a passi, test e revisione. Le skill si attivano da sole quando servono.",
+    pc: `Installa il plugin superpowers@claude-plugins-official.\nSe da riga di comando non riesci, dimmi quali comandi /plugin scrivere qui. Poi spiegami in 5 punti come cambia il modo di lavorare.`,
+    px: `Installa Superpowers dal marketplace ufficiale dei plugin di Codex (github.com/openai/plugins), seguendo il README di github.com/obra/superpowers. Poi dimmi come si usa.`,
+    tc: `claude plugin install superpowers@claude-plugins-official`,
+    tx: `npx skills add obra/superpowers -g -a codex`,
+    note: "Pensata soprattutto per chi sviluppa: aggiunge passaggi in più, utili sui progetti lunghi." },
+  { cat: "method", name: "Karpathy skills", src: "multica-ai/andrej-karpathy-skills", how: "plugin", plugin: "andrej-karpathy-skills@karpathy-skills", d: "Quattro regole ispirate ad Andrej Karpathy contro gli errori tipici dell'agente: pensa prima di agire, niente supposizioni, soluzione più semplice, modifiche chirurgiche.",
+    tc: `claude plugin marketplace add multica-ai/andrej-karpathy-skills\nclaude plugin install andrej-karpathy-skills@karpathy-skills`,
+    tx: `npx skills add multica-ai/andrej-karpathy-skills -g -a codex` },
   { cat: "method", name: "Agent Skills · Addy Osmani", src: "addyosmani/agent-skills", how: "custom", d: "25 procedure da professionista per specificare, costruire, testare e rivedere un progetto: ideale quando un sito o un tool cresce.",
     pc: `Aggiungi il marketplace di plugin addyosmani/agent-skills e installa il plugin agent-skills@addy-agent-skills.\nSe da riga di comando non riesci, dimmi quali comandi /plugin scrivere qui.`,
     px: `Aggiungi il marketplace di plugin addyosmani/agent-skills e installa il plugin agent-skills@agent-skills ("codex plugin marketplace add" e "codex plugin add").`,
@@ -1469,7 +1508,11 @@ const SKILLS = [
     pc: `Aggiungi il marketplace di plugin DietrichGebert/ponytail e installa il plugin ponytail@ponytail.\nSe da riga di comando non riesci, dimmi quali comandi /plugin scrivere qui.`,
     px: `Aggiungi il marketplace di plugin DietrichGebert/ponytail e installa il plugin ponytail@ponytail ("codex plugin marketplace add" e "codex plugin add"). Poi ricordami di aprire /hooks per autorizzare i suoi due hook e di aprire una nuova sessione.`,
     tc: `claude plugin marketplace add DietrichGebert/ponytail\nclaude plugin install ponytail@ponytail`,
-    tx: `codex plugin marketplace add DietrichGebert/ponytail\ncodex plugin add ponytail@ponytail` }
+    tx: `codex plugin marketplace add DietrichGebert/ponytail\ncodex plugin add ponytail@ponytail` },
+  { cat: "adv", name: "claude-reflect", src: "BayramAnnakov/claude-reflect", how: "custom", d: "Trasforma le correzioni che fai all'agente in regole fisse nel CLAUDE.md, così non ripete gli stessi errori nella sessione dopo. Le regole le approvi tu.",
+    pc: `Aggiungi il marketplace di plugin bayramannakov/claude-reflect e installa il plugin claude-reflect@claude-reflect-marketplace.\nSe da riga di comando non riesci, dimmi quali comandi /plugin scrivere qui. Poi dimmi come usare /reflect.`,
+    tc: `claude plugin marketplace add bayramannakov/claude-reflect\nclaude plugin install claude-reflect@claude-reflect-marketplace`,
+    note: "È pensato per Claude Code: per Codex il progetto non dà istruzioni." }
 ];
 function skillPrompt(x, ag) {
   const own = ag === "codex" ? (x.px || x.pc) : x.pc; if (own) return own;
@@ -2207,6 +2250,7 @@ const FIGMA_PAGES = {
     groups: [
       { g: "Da dove partire", items: [
         ["Weave", "https://weave.figma.com/", "La piattaforma: qui crei e lanci i tuoi workflow."],
+        ["Board dei moduli di esempio", "https://app.weavy.ai/flow/qdYBnEariyFlpt6FGRX0Js", "La board Weave di Futura AI con tutti i moduli di esempio base: aprila, duplicala e parti da lì."],
         ["Workflow nella Community", FC + "weave", "Flussi già pronti da duplicare e adattare."],
         ["Guida a Weave", "https://help.weavy.ai/", "Il centro assistenza ufficiale, con le domande frequenti."]
       ] }
